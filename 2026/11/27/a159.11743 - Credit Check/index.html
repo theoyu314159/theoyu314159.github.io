@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-cmn-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>a159.11743 - Credit Check | yuyoru的程式小窩</title>
+  <meta name="google-site-verification" content="tuPIUHQplTSZv9ieOhRhxrxKMQulHP-ExdFdceG-8TU" />
+  
+    <link rel="icon" href="https://i.meee.com.tw/X0gxuzy.jpg">
+  
+  
+  
+  <!--link rel="stylesheet" href="//cdn.jsdelivr.net/highlight.js/9.10.0/styles/github-gist.min.css"-->
+  
+<link rel="stylesheet" href="//cdn.jsdelivr.net/highlight.js/9.10.0/styles/github-gist.min.css">
+
+  
+<link rel="stylesheet" href="/css/style.css">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body>
+<div class="Shell">
+    <aside class='SideBar'>
+    <section class='avatar' style="background-image: url(https://i.meee.com.tw/8HFxP46.png)">
+        <div class='av-pic' style="background-image: url(https://i.meee.com.tw/X0gxuzy.jpg)">
+        </div>
+    </section>
+    <section class='menu'>
+        <div>yuyoru的程式小窩</div>
+        
+            <div>yuyoru</div>
+        
+        <ul>
+          
+            <a href="/" class="Btn">
+              <li>主頁</li>
+            </a>  
+          
+            <a href="/archives/" class="Btn">
+              <li>文章</li>
+            </a>  
+          
+            <a href="/friends/" class="Btn">
+              <li>友鏈</li>
+            </a>  
+          
+            <a href="/about/" class="Btn">
+              <li>關於我</li>
+            </a>  
+          
+        </ul>
+    </section>
+    <section class="media">
+        
+    </section>
+</aside>
+
+    <div class="container">
+        <div data-pager-shell>
+            <div>
+  <article class='ContentView'>
+    <header class='PageTitle'>
+        <h1>a159.11743 - Credit Check</h1>
+    </header>
+
+    <section>
+      <h1 id="a159-11743-Credit-Check"><a href="#a159-11743-Credit-Check" class="headerlink" title="a159.11743 - Credit Check"></a>a159.11743 - Credit Check</h1><p>zerojudge</p>
+<h2 id="想法"><a href="#想法" class="headerlink" title="想法"></a>想法</h2><p>題目要求說需要按照上面的驗證方法，然而如果你真的像他依樣分成兩個list 那肯定會爆掉，尤其是像我用Python，所以這時候我們只要做一些數學運算，運用一些&#x2F;&#x2F;, % 等東西就可以解決了，大家可以從下面的程式推論一下。</p>
+<pre><code>from sys import stdin
+N = int(stdin.readline())
+
+def to_sum(num):
+    r = num * 2
+    return r % 10 + r // 10
+
+for i in range(N):
+    ns = list(map(int, stdin.readline().split()))
+    ans = 0
+    for i in ns:
+        ans += (i % 10) + ((i//100) % 10) +  to_sum(i//1000) + to_sum((i//10) % 10)
+    #print(ans)
+    if ans % 10 == 0:
+        print(&quot;Valid&quot;)
+    else:
+        print(&quot;Invalid&quot;)```
+</code></pre>
+
+
+      
+
+    </section>
+    
+      <section class='ArticleMeta'>
+          <div>
+            发布于&nbsp;
+            <time datetime="2026-11-27T07:31:25.149Z" itemprop="datePublished">
+              2026-11-27
+            </time>
+          </div>
+          
+      </section>
+    
+    
+</article>
+
+  
+</div>
+
+            <footer>
+    <div>© 2026 - yuyoru </div>
+    <div>
+        <span>
+            Powered by <a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a>
+        </span>
+        ,
+        <span>
+            Theme - <a target="_blank" rel="noopener" href="https://github.com/nameoverflow/hexo-theme-icalm">Icalm</a>
+        </span>
+    </div>
+</footer>
+
+        </div>
+    </div>
+</div>
+
+<script src="/js/pager/dist/singlepager.js"></script>
+
+<script>
+var sp = new Pager('data-pager-shell')
+
+</script>
+</body>
+</html>
