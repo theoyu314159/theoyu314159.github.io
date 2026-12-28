@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-cmn-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>k732.2. 特殊位置 | yuyoru的程式小窩</title>
+  <meta name="google-site-verification" content="tuPIUHQplTSZv9ieOhRhxrxKMQulHP-ExdFdceG-8TU" />
+  
+    <link rel="icon" href="https://i.meee.com.tw/wLIyh5X.jpg">
+  
+  
+  
+  <!--link rel="stylesheet" href="//cdn.jsdelivr.net/highlight.js/9.10.0/styles/github-gist.min.css"-->
+  
+<link rel="stylesheet" href="//cdn.jsdelivr.net/highlight.js/9.10.0/styles/github-gist.min.css">
+
+  
+<link rel="stylesheet" href="/css/style.css">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body>
+<div class="Shell">
+    <aside class='SideBar'>
+    <section class='avatar' style="background-image: url(https://i.meee.com.tw/8HFxP46.png)">
+        <div class='av-pic' style="background-image: url(https://i.meee.com.tw/wLIyh5X.jpg)">
+        </div>
+    </section>
+    <section class='menu'>
+        <div>yuyoru的程式小窩</div>
+        
+            <div>yuyoru</div>
+        
+        <ul>
+          
+            <a href="/" class="Btn">
+              <li>主頁</li>
+            </a>  
+          
+            <a href="/archives/" class="Btn">
+              <li>文章</li>
+            </a>  
+          
+            <a href="/friends/" class="Btn">
+              <li>友鏈</li>
+            </a>  
+          
+            <a href="/about/" class="Btn">
+              <li>關於我</li>
+            </a>  
+          
+        </ul>
+    </section>
+    <section class="media">
+        
+    </section>
+</aside>
+
+    <div class="container">
+        <div data-pager-shell>
+            <div>
+  <article class='ContentView'>
+    <header class='PageTitle'>
+        <h1>k732.2. 特殊位置</h1>
+    </header>
+
+    <section>
+      <h1 id="k732-2-特殊位置"><a href="#k732-2-特殊位置" class="headerlink" title="k732.2. 特殊位置"></a>k732.2. 特殊位置</h1><p>apcs</p>
+<h2 id="題目"><a href="#題目" class="headerlink" title="題目"></a>題目</h2><p>簡單來說就是要請你找曼哈頓位置，在這個裡面找的到的話，就印出來，找不到就不要，至於曼哈頓位置是甚麼可以看一下題目。</p>
+<h2 id="我學到了甚麼"><a href="#我學到了甚麼" class="headerlink" title="我學到了甚麼"></a>我學到了甚麼</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line">from sys import stdin</span><br><span class="line">n, m = map(int, stdin.readline().split())</span><br><span class="line">ns = []</span><br><span class="line">many_ans = 0</span><br><span class="line">ans = []</span><br><span class="line"></span><br><span class="line">for i in range(n):</span><br><span class="line">    ns.append(list(map(int, stdin.readline().split())))</span><br><span class="line"></span><br><span class="line">for i in range(len(ns)):</span><br><span class="line">    for k in range(len(ns[0])):</span><br><span class="line">        now = ns[i][k]</span><br><span class="line">        ans_now = 0</span><br><span class="line"></span><br><span class="line">        for j in range(max(0, i-now), min(len(ns), now+i+1)):</span><br><span class="line">            for z in range(max(0, k-now), min(len(ns[0]), now+k+1)):</span><br><span class="line">                if abs(i-j) + abs(k-z) &lt;= now:</span><br><span class="line">                   ans_now += ns[j][z]</span><br><span class="line"></span><br><span class="line">        if ans_now % 10 == now:</span><br><span class="line">            many_ans += 1</span><br><span class="line">            ans.append([i, k])</span><br><span class="line"></span><br><span class="line">print(many_ans)</span><br><span class="line">for i in range(len(ans)):</span><br><span class="line">    print(*ans[i])</span><br></pre></td></tr></table></figure>
+<p>相信這個邏輯簡而易懂，但我要說，我從來沒想過判斷邊界可以用max() and min()來寫 這次學到了，我會好好記得，如果不知道的也歡迎記一下喔~</p>
+
+
+      
+
+    </section>
+    
+      <section class='ArticleMeta'>
+          <div>
+            发布于&nbsp;
+            <time datetime="2026-12-28T03:14:33.075Z" itemprop="datePublished">
+              2026-12-28
+            </time>
+          </div>
+          
+      </section>
+    
+    
+</article>
+
+  
+</div>
+
+            <footer>
+    <div>© 2026 - yuyoru </div>
+    <div>
+        <span>
+            Powered by <a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a>
+        </span>
+        ,
+        <span>
+            Theme - <a target="_blank" rel="noopener" href="https://github.com/nameoverflow/hexo-theme-icalm">Icalm</a>
+        </span>
+    </div>
+</footer>
+
+        </div>
+    </div>
+</div>
+
+<script src="/js/pager/dist/singlepager.js"></script>
+
+<script>
+var sp = new Pager('data-pager-shell')
+
+</script>
+</body>
+</html>
